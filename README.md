@@ -1,22 +1,42 @@
-Project akhir PMI
-Di projek ini. kita pake unity 2022 LTS terbaru. versinya `2022.3.62f3`. donlot dan instal sendiri ya, kudune wis reti lah
+# Project Akhir PMI
 
-Pertama, pindah ke folder yang mau ditaruh projek ini. buat jaga jaga install `git lfs` dulu, kemudian clone repo ini :
-```
+Di project ini, kita pakai **Unity 2022 LTS** terbaru dengan versi **`2022.3.62f3`**. Download dan install sendiri ya, kudune wis reti lah
+
+---
+
+## 1. Clone Repository *(Sekali saja)*
+
+Pertama, pindah ke folder yang mau ditaruh project ini. Buat jaga-jaga, install `git lfs` dulu, kemudian clone repo ini:
+
+```bash
 git lfs install
 git clone https://github.com/Rokkett2500/project-pmi
 cd project-pmi
 ```
-^ ini sekali aja ya teman teman
 
-terus, buka unity hub > Projects > Add (tombol disamping new project) > Add Project from Disk > buka folder yang di clone tadi.\
-terus nanti muncul di unity, tinggal buka aja\
-buka folder `Assets/Games`\
-di situ, ada 5 folder kosong. Ganti nama SATU foldernya jadi nama game kalian (tanpa spasi), kemudian masuk ke foldernya.\
-habis itu di folder itu, di unity, klik kanan > create > Scene, namain scenenya sesuai nama foldernya.\
+---
+
+## 2. Buka Project di Unity Hub
+
+1. Buka **Unity Hub** > **Projects** > **Add** (tombol di samping *New Project*) > **Add Project from Disk**
+2. Buka folder yang di-clone tadi
+3. Nanti muncul di Unity, tinggal buka aja
+
+---
+
+## 3. Setup Folder & Scene Game
+
+1. Buka folder `Assets/Games`
+2. Di situ ada **5 folder kosong**. Ganti nama **SATU** foldernya jadi nama game kalian (**tanpa spasi**), kemudian masuk ke foldernya
+3. Di dalam folder tersebut, di Unity, klik kanan > **Create** > **Scene**, lalu namai scene-nya sesuai nama foldernya
+
 ![Unity](unity.png)
-kemudian buka scenenya.\
-nah, semua yang kalian kerjain, itu masuk ke folder game masing masing. scene ,asset, script, dll, kabeh lebokne kono. OJO ENEK sek metu soko folder game mu. nek misal emang butuh banget, omong aku sek\
-tambahan : gunakan `namespace` biar kodenya gk tabrakan sama yang lain. golek o google po ngeprompt ai wae lah enek mesti
 
+4. Kemudian buka scene-nya
 
+---
+
+## 4. Aturan Struktur Folder & Kode
+
+* **Semua file masuk ke folder game masing-masing:** Scene, asset, script, dll., semua masukin situ. **JANGAN ADA** yang keluar dari folder game mu. Kalo misal emang butuh banget, bilang aku dulu
+* **Gunakan `namespace`:** Biar kodenya nggak tabrakan sama yang lain. cari Google / ngeprompt AI aja , pasti ada lah
