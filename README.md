@@ -28,7 +28,14 @@ cd project-pmi
 
 1. Buka folder `Assets/Games`
 2. Di situ ada **5 folder kosong**. Ganti nama **SATU** foldernya jadi nama game kalian (**tanpa spasi**), kemudian masuk ke foldernya
-3. Di dalam folder tersebut, di Unity, klik kanan > **Create** > **Scene**, lalu namai scene-nya sesuai nama foldernya
+|Nama|Folder yang di-rename|
+|---|---|
+|Dipta|Game1|
+|Faiz|Game2|
+|Ida|Game3|
+|Bela|Game4|
+|Lintar|Game5|
+4. Di dalam folder tersebut, di Unity, klik kanan > **Create** > **Scene**, lalu namai scene-nya sesuai nama foldernya
 
 ![Unity](unity.png)
 
