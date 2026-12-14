@@ -5,6 +5,8 @@ using UnityEngine;                  // Library utama Unity (MonoBehaviour, Colli
 // Fungsi utama: mendeteksi tabrakan karakter dengan objek lain melalui collider,
 // dan memberi tahu GameManager jika yang disentuh adalah kendaraan (memiliki Rigidbody).
 // ============================================================================
+namespace CrossyRoad
+{
 public class Character : MonoBehaviour {
   // Referensi ke GameManager (drag & drop objek "GameManager" di Inspector)
   [SerializeField] private GameManager gameManager;
@@ -26,4 +28,5 @@ public class Character : MonoBehaviour {
       gameManager.Die();
     }
   }
+}
 }

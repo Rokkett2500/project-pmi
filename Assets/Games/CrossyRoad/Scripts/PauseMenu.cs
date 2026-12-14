@@ -5,6 +5,8 @@ using UnityEngine;
 // Fungsi utama: menampilkan panel pause saat menekan ESC, mengatur waktu
 // permainan (Time.timeScale), dan menghubungkan tombol UI ke GameManager.
 // ============================================================================
+namespace CrossyRoad
+{
 public class PauseMenu : MonoBehaviour {
   [Header("Referensi")]
   [SerializeField] private GameManager gameManager;
@@ -98,4 +100,5 @@ public class PauseMenu : MonoBehaviour {
     Application.Quit();
 #endif
   }
+}
 }

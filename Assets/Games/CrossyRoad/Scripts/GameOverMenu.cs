@@ -5,6 +5,8 @@ using UnityEngine;
 // Fungsi utama: menampilkan panel Game Over saat karakter mati (kena mobil),
 // serta menyediakan tombol Restart dan Exit.
 // ============================================================================
+namespace CrossyRoad
+{
 public class GameOverMenu : MonoBehaviour {
   [Header("Referensi")]
   [SerializeField] private GameManager gameManager;
@@ -47,4 +49,5 @@ public class GameOverMenu : MonoBehaviour {
     Application.Quit();
 #endif
   }
+}
 }

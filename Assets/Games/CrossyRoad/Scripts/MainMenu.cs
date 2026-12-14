@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+namespace CrossyRoad
+{
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "dipta"; // nama scene game kamu
@@ -16,4 +17,5 @@ public class MainMenu : MonoBehaviour
         Debug.Log("Quit Game");
         Application.Quit();
     }
+}
 }

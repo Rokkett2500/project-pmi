@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 // Menghubungkan slider Musik dan Efek ke AudioManager.
 // Pasang di objek yang sama dengan AudioManager (objek ini selalu aktif).
+namespace CrossyRoad
+{
 public class VolumeSliders : MonoBehaviour
 {
     [SerializeField] private Slider musicSlider;
@@ -26,4 +28,5 @@ public class VolumeSliders : MonoBehaviour
             sfxSlider.onValueChanged.AddListener(audio.SetSfxVolume);
         }
     }
+}
 }

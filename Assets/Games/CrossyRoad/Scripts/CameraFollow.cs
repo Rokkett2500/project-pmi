@@ -5,6 +5,8 @@ using UnityEngine;                  // Library utama Unity (MonoBehaviour, Trans
 // Fungsi utama: membuat kamera mengikuti posisi karakter (tanpa ikut berputar),
 // dengan jarak/offset tetap supaya jalan ke depan terlihat jelas.
 // ============================================================================
+namespace CrossyRoad
+{
 public class CameraFollow : MonoBehaviour {
 
   // Judul "Camera settings" di Inspector agar rapi
@@ -49,4 +51,5 @@ public class CameraFollow : MonoBehaviour {
     // Catatan: rotasi kamera TIDAK diubah di sini, jadi atur sudutnya manual di Inspector
     // (Rotation X sekitar 50, Y bebas untuk sudut diagonal, Z = 0).
   }
+}
 }

@@ -3,7 +3,8 @@ using UnityEngine.SceneManagement;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
-
+namespace CrossyRoad
+{
 public class GameUI : MonoBehaviour
 {
     [Header("UI References")]
@@ -94,4 +95,5 @@ public class GameUI : MonoBehaviour
         Application.Quit();
 #endif
     }
+}
 }

@@ -6,6 +6,8 @@ using UnityEngine;                  // Library utama Unity (MonoBehaviour, Trans
 // Fungsi utama: menempatkan baris rumput di posisi z tertentu dan menanam
 // pohon secara acak, lalu melaporkan posisi x rintangan ke GameManager.
 // ============================================================================
+namespace CrossyRoad
+{
 public class Grass : MonoBehaviour {
   // Prefab pohon yang akan di-spawn (drag & drop prefab pohon di Inspector)
   [SerializeField] private Transform treePrefab;
@@ -51,4 +53,5 @@ public class Grass : MonoBehaviour {
     // Kembalikan daftar posisi x yang terisi rintangan
     return locations;
   }
+}
 }

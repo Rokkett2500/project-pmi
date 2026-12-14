@@ -2,6 +2,8 @@ using UnityEngine;
 
 // Mengatur musik latar dan efek suara, termasuk volume musik & efek
 // yang bisa diatur terpisah (balance) dan tersimpan di PlayerPrefs.
+namespace CrossyRoad
+{
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
@@ -89,4 +91,5 @@ public class AudioManager : MonoBehaviour
     {
         PlayerPrefs.Save();
     }
+}
 }

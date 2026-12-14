@@ -3,6 +3,8 @@ using TMPro;
 
 // Mengatur skor: 1 poin untuk setiap baris baru yang berhasil dilewati,
 // menyimpan skor tertinggi, dan menampilkannya saat karakter mati.
+namespace CrossyRoad
+{
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance { get; private set; }
@@ -71,4 +73,5 @@ public class ScoreManager : MonoBehaviour
     {
         if (liveScoreText != null) liveScoreText.text = score.ToString();
     }
+}
 }

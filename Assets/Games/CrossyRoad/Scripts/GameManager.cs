@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;      // Input System baru Unity (untuk membaca Ke
 // Script ini mengatur logika permainan: status game, posisi karakter di grid,
 // input keyboard WASD, dan animasi perpindahan karakter (berjalan sambil melompat kecil).
 // Perubahan terbaru ditandai [SKOR] (sistem skor) dan [AUDIO] (efek suara).
+namespace CrossyRoad
+{
 public class GameManager : MonoBehaviour {
 
   // Memberi judul "Game objects" di Inspector agar rapi
@@ -438,4 +440,5 @@ public class GameManager : MonoBehaviour {
       gameState = GameState.Ready;   // Siap menerima input lagi
     }
   }
+}
 }

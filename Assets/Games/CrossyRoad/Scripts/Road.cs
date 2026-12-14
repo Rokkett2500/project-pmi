@@ -4,6 +4,8 @@ using UnityEngine;                  // Library utama Unity
 // Road.cs — Dipasang di satu baris strip jalan (Road prefab).
 // Menempatkan jalan di posisi z, menentukan arah & kecepatan kendaraan,
 // mem-spawn kendaraan, dan melaporkan posisi rintangan ke GameManager.
+namespace CrossyRoad
+{
 public class Road : MonoBehaviour {
   // Daftar prefab kendaraan (harus punya Rigidbody); isi di Inspector
   [SerializeField] private List<Rigidbody> vehicles;
@@ -73,4 +75,5 @@ public class Road : MonoBehaviour {
       }
     }
   }
+}
 }
