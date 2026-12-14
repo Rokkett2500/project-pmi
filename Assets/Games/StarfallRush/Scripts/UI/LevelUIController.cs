@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace StarfallRush
 {
     /// <summary>
-    /// Pengelola seluruh UI level: HUD atas, progress bar target skor, combo bar, status power-up,
+    /// Pengelola seluruh UI level: HUD atas, progress bar target skor, status power-up,
     /// banner wave, countdown 3-2-1, popup skor melayang, panel Intro, Pause, dan Hasil (Menang/Kalah).
     /// </summary>
     public class LevelUIController : MonoBehaviour
@@ -17,8 +17,6 @@ namespace StarfallRush
         [SerializeField] private Text levelBadgeText;
         [SerializeField] private Text scoreText;
         [SerializeField] private Image scoreProgressFill;
-        [SerializeField] private Text comboText;
-        [SerializeField] private Image comboFillBar;
         [SerializeField] private Text waveText;
         [SerializeField] private Text timeText;
         [SerializeField] private Text livesText;
@@ -37,7 +35,6 @@ namespace StarfallRush
         [SerializeField] private GameObject introPanel;
         [SerializeField] private Text introTitleText;
         [SerializeField] private Text introTargetText;
-        [SerializeField] private Text introBestText;
         [SerializeField] private Button introStartButton;
         [SerializeField] private Button introMenuButton;
 
@@ -57,7 +54,6 @@ namespace StarfallRush
         [SerializeField] private GameObject resultPanel;
         [SerializeField] private Text resultTitleText;
         [SerializeField] private Text resultSubtitleText;
-        [SerializeField] private Text resultStarsText;
         [SerializeField] private GameObject newBestBadge;
         [SerializeField] private Text resultStatsText;
         [SerializeField] private Button nextLevelButton;
@@ -109,7 +105,6 @@ namespace StarfallRush
             lm.ScoreChanged += UpdateScore;
             lm.LivesChanged += UpdateLives;
             lm.WaveChanged += HandleWaveChanged;
-            lm.ComboChanged += UpdateCombo;
             lm.PointsGained += HandlePointsGained;
             lm.CountdownTick += HandleCountdownTick;
 
@@ -126,14 +121,9 @@ namespace StarfallRush
                 introTargetText.text = string.Format("TARGET  {0:N0}   •   {1}   •   ♥♥♥",
                     lm.TargetScore, FormatTime(lm.TimeLimit));
             }
-            if (introBestText != null)
-            {
-                introBestText.text = string.Format("BEST  {0:N0}", GameSettings.GetBestScore(lm.LevelNumber));
-            }
 
             UpdateScore(lm.Score);
             UpdateLives(lm.Lives);
-            UpdateCombo(lm.ComboMultiplier, 0f);
             if (waveText != null) waveText.text = "WAVE 1";
             RefreshAudioLabels();
             HandleStateChanged(lm.State);
@@ -149,7 +139,6 @@ namespace StarfallRush
             lm.ScoreChanged -= UpdateScore;
             lm.LivesChanged -= UpdateLives;
             lm.WaveChanged -= HandleWaveChanged;
-            lm.ComboChanged -= UpdateCombo;
             lm.PointsGained -= HandlePointsGained;
             lm.CountdownTick -= HandleCountdownTick;
         }
@@ -213,9 +202,16 @@ namespace StarfallRush
 
         // ---------------- Handlers ----------------
 
-        private void HandlePointsGained(int gained, Vector3 worldPos, bool isNova)
+        private void HandlePointsGained(int delta, Vector3 worldPos, bool isNova)
         {
-            ShowPopup("+" + gained, worldPos, isNova ? Palette.Sage : Palette.Sand);
+            if (delta < 0)
+            {
+                ShowPopup(delta.ToString(), worldPos, Palette.Terracotta);
+            }
+            else if (delta > 0)
+            {
+                ShowPopup("+" + delta, worldPos, isNova ? Palette.Sage : Palette.Sand);
+            }
         }
 
         private void UpdateScore(int score)
@@ -224,12 +220,6 @@ namespace StarfallRush
             int target = lm != null ? lm.TargetScore : 1;
             if (scoreText != null) scoreText.text = string.Format("SKOR  {0:N0} / {1:N0}", score, target);
             if (scoreProgressFill != null) scoreProgressFill.fillAmount = Mathf.Clamp01((float)score / Mathf.Max(1, target));
-        }
-
-        private void UpdateCombo(int multiplier, float progress)
-        {
-            if (comboText != null) comboText.text = "x" + multiplier;
-            if (comboFillBar != null) comboFillBar.fillAmount = progress;
         }
 
         private void UpdateLives(int lives)
@@ -302,21 +292,6 @@ namespace StarfallRush
                 }
             }
 
-            if (resultStarsText != null)
-            {
-                resultStarsText.gameObject.SetActive(won);
-                if (won)
-                {
-                    string stars = "";
-                    for (int i = 0; i < 3; i++)
-                    {
-                        if (i > 0) stars += "  ";
-                        stars += i < lm.Rating ? "★" : "☆";
-                    }
-                    resultStarsText.text = stars;
-                }
-            }
-
             if (newBestBadge != null) newBestBadge.SetActive(lm.IsNewBest);
 
             if (resultStatsText != null)
@@ -325,9 +300,8 @@ namespace StarfallRush
                 resultStatsText.text = string.Format(
                     "Skor Akhir : {0:N0}   (Target: {1:N0})\n" +
                     "Rekor Terbaik : {2:N0}\n" +
-                    "Bintang Terkumpul : {3}   •   Max Kombo : x{4}\n" +
-                    "Waktu Bertahan : {5}",
-                    lm.Score, lm.TargetScore, best, lm.StarsCollected, lm.MaxComboReached, FormatTime(lm.ElapsedTime));
+                    "Bintang Terkumpul : {3}   •   Waktu : {4}",
+                    lm.Score, lm.TargetScore, best, lm.StarsCollected, FormatTime(lm.ElapsedTime));
             }
 
             if (nextLevelButton != null)

@@ -14,7 +14,7 @@ namespace StarfallRush
     }
 
     /// <summary>
-    /// Otak utama setiap level: target skor, waktu, nyawa, kombo, wave bertahap,
+    /// Otak utama setiap level: target skor, waktu, nyawa, wave bertahap,
     /// kondisi menang/kalah, serta penyimpanan high score & progres level.
     /// Setiap scene Level1/Level2/Level3 memiliki satu LevelManager dengan konfigurasi berbeda.
     /// </summary>
@@ -51,11 +51,6 @@ namespace StarfallRush
         [SerializeField] private float powerUpIntervalMin = 10f;
         [SerializeField] private float powerUpIntervalMax = 15f;
 
-        [Header("Kombo")]
-        [SerializeField] private float comboDuration = 4f;
-        [SerializeField] private int maxComboMultiplier = 5;
-        [SerializeField] private int starsPerComboStep = 3;
-
         // ---------------- State ----------------
         public LevelState State { get; private set; } = LevelState.Intro;
         public int LevelNumber { get { return levelNumber; } }
@@ -72,10 +67,6 @@ namespace StarfallRush
         public float TimeRemaining { get; private set; }
         public float ElapsedTime { get; private set; }
         public int StarsCollected { get; private set; }
-        public int ComboMultiplier { get; private set; } = 1;
-        public int MaxComboReached { get; private set; } = 1;
-        public float ComboProgress { get { return comboDuration > 0f ? Mathf.Clamp01(comboTimer / comboDuration) : 0f; } }
-        public int Rating { get; private set; }
         public bool IsNewBest { get; private set; }
         public string LoseReason { get; private set; } = "";
         public int CountdownValue { get; private set; }
@@ -99,12 +90,9 @@ namespace StarfallRush
         public event Action<int> ScoreChanged;
         public event Action<int> LivesChanged;
         public event Action<int> WaveChanged;
-        public event Action<int, float> ComboChanged;
         public event Action<int, Vector3, bool> PointsGained;
         public event Action<int> CountdownTick;
 
-        private float comboTimer;
-        private int comboStreak;
         private float countdownTimer;
 
         private void Awake()
@@ -153,18 +141,6 @@ namespace StarfallRush
             ElapsedTime += dt;
             TimeRemaining = Mathf.Max(0f, TimeRemaining - dt);
 
-            if (comboTimer > 0f)
-            {
-                comboTimer -= dt;
-                if (comboTimer <= 0f)
-                {
-                    comboTimer = 0f;
-                    comboStreak = 0;
-                    ComboMultiplier = 1;
-                }
-                if (ComboChanged != null) ComboChanged(ComboMultiplier, ComboProgress);
-            }
-
             int nextWave = 1 + Mathf.FloorToInt(ElapsedTime / Mathf.Max(1f, waveDuration));
             if (nextWave != Wave)
             {
@@ -209,19 +185,12 @@ namespace StarfallRush
         {
             if (State != LevelState.Playing) return;
 
-            comboStreak++;
-            ComboMultiplier = Mathf.Min(maxComboMultiplier, 1 + comboStreak / Mathf.Max(1, starsPerComboStep));
-            MaxComboReached = Mathf.Max(MaxComboReached, ComboMultiplier);
-            comboTimer = comboDuration;
             StarsCollected++;
-
-            int gained = basePoints * ComboMultiplier;
-            Score += gained;
+            Score += basePoints;
 
             AudioManager.Instance.PlayStar(isNova);
             if (ScoreChanged != null) ScoreChanged(Score);
-            if (ComboChanged != null) ComboChanged(ComboMultiplier, 1f);
-            if (PointsGained != null) PointsGained(gained, worldPosition, isNova);
+            if (PointsGained != null) PointsGained(basePoints, worldPosition, isNova);
 
             if (Score >= targetScore)
             {
@@ -229,18 +198,28 @@ namespace StarfallRush
             }
         }
 
-        /// <summary>Dipanggil PlayerController saat pemain benar-benar kehilangan nyawa.</summary>
+        /// <summary>
+        /// Dipanggil PlayerController saat pemain kehilangan nyawa:
+        /// - Kehilangan health ke-1 (3 -> 2): skor -10
+        /// - Kehilangan health ke-2 (2 -> 1): skor -20
+        /// - Kehilangan health ke-3 (1 -> 0): skor -30, lalu game selesai dengan skor akhir tersebut.
+        /// </summary>
         public void RegisterHit()
         {
             if (State != LevelState.Playing) return;
 
             Lives = Mathf.Max(0, Lives - 1);
-            comboStreak = 0;
-            comboTimer = 0f;
-            ComboMultiplier = 1;
+            int lostHealth = Mathf.Clamp(maxLives - Lives, 1, maxLives);
+            int penalty = lostHealth * 10;
+            Score = Mathf.Max(0, Score - penalty);
 
             if (LivesChanged != null) LivesChanged(Lives);
-            if (ComboChanged != null) ComboChanged(ComboMultiplier, 0f);
+            if (ScoreChanged != null) ScoreChanged(Score);
+
+            Vector3 popupPos = PlayerController.Instance != null
+                ? PlayerController.Instance.transform.position
+                : Vector3.zero;
+            if (PointsGained != null) PointsGained(-penalty, popupPos, false);
 
             if (Lives <= 0)
             {
@@ -248,7 +227,7 @@ namespace StarfallRush
             }
         }
 
-        /// <summary>Menambah 1 nyawa jika belum penuh, atau memberi bonus poin jika nyawa sudah penuh.</summary>
+        /// <summary>Menambah 1 nyawa jika belum penuh. Skor hanya didapat dari bintang.</summary>
         public bool HealOneLife(Vector3 worldPosition)
         {
             if (State != LevelState.Playing) return false;
@@ -258,7 +237,6 @@ namespace StarfallRush
                 if (LivesChanged != null) LivesChanged(Lives);
                 return true;
             }
-            AddStar(50, worldPosition, true);
             return false;
         }
 
@@ -291,9 +269,8 @@ namespace StarfallRush
 
         private void Win()
         {
-            Rating = Mathf.Clamp(Lives, 1, 3);
             IsNewBest = GameSettings.TrySetBestScore(levelNumber, Score);
-            GameSettings.SetRating(levelNumber, Rating);
+            GameSettings.MarkLevelCompleted(levelNumber);
             GameSettings.UnlockLevel(levelNumber + 1);
             Time.timeScale = 1f;
             AudioManager.Instance.PlayWin();
@@ -303,7 +280,6 @@ namespace StarfallRush
         private void Lose(string reason)
         {
             LoseReason = reason;
-            Rating = 0;
             IsNewBest = GameSettings.TrySetBestScore(levelNumber, Score);
             Time.timeScale = 1f;
             AudioManager.Instance.PlayLose();

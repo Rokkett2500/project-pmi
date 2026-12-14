@@ -17,7 +17,6 @@ namespace StarfallRush
             public int levelNumber;
             public Text statusText;
             public Text bestScoreText;
-            public Text starsText;
             public Button bubbleButton;
             public Button playButton;
             public Text playButtonLabel;
@@ -131,7 +130,8 @@ namespace StarfallRush
                 LevelCardRefs card = levelCards[i];
                 bool unlocked = GameSettings.IsLevelUnlocked(card.levelNumber);
                 int best = GameSettings.GetBestScore(card.levelNumber);
-                int rating = GameSettings.GetRating(card.levelNumber);
+                bool completed = GameSettings.IsLevelCompleted(card.levelNumber)
+                    || GameSettings.IsLevelUnlocked(card.levelNumber + 1);
 
                 if (card.lockOverlay != null)
                 {
@@ -145,7 +145,7 @@ namespace StarfallRush
                         card.statusText.text = "TERKUNCI";
                         card.statusText.color = Palette.TextMuted;
                     }
-                    else if (rating > 0)
+                    else if (completed)
                     {
                         card.statusText.text = "SELESAI";
                         card.statusText.color = Palette.Sage;
@@ -160,18 +160,6 @@ namespace StarfallRush
                 if (card.bestScoreText != null)
                 {
                     card.bestScoreText.text = best > 0 ? string.Format("BEST  {0:N0}", best) : "BEST  -";
-                }
-
-                if (card.starsText != null)
-                {
-                    string s = "";
-                    for (int k = 0; k < 3; k++)
-                    {
-                        if (k > 0) s += " ";
-                        s += k < rating ? "★" : "☆";
-                    }
-                    card.starsText.text = s;
-                    card.starsText.color = rating > 0 ? Palette.Sand : Palette.Slate;
                 }
 
                 if (card.bubbleButton != null) card.bubbleButton.interactable = unlocked;

@@ -87,7 +87,7 @@ namespace StarfallRush.Editor
             Sprite softCircleSprite = LoadSprite("circle_soft.png");
             Sprite solidCircleSprite = LoadSprite("circle_solid.png");
             Sprite pixelSprite = LoadSprite("pixel.png");
-            Sprite planetSprite = LoadSprite("planet.png");
+            Sprite bgSkySprite = LoadSprite("bg_pastel_sky.png");
             Sprite uiRoundSprite = LoadSprite("ui_round.png");
             Sprite bubbleFillSprite = LoadSprite("bubble_fill.png");
             Sprite bubbleRingSprite = LoadSprite("bubble_ring.png");
@@ -109,7 +109,7 @@ namespace StarfallRush.Editor
             scenePaths.Add(BuildMainMenuScene(
                 rocketSprite, goldStarSprite, novaStarSprite, rockSprite, chaserSprite,
                 shieldSprite, magnetSprite, healSprite, lockSprite, laserIconSprite, dashIconSprite,
-                softCircleSprite, solidCircleSprite, planetSprite, uiRoundSprite,
+                softCircleSprite, solidCircleSprite, bgSkySprite, uiRoundSprite,
                 bubbleFillSprite, bubbleRingSprite, bubblePillSprite));
 
             LevelConfig[] levels = GetLevelConfigs();
@@ -126,7 +126,7 @@ namespace StarfallRush.Editor
                     shieldBubbleSprite,
                     solidCircleSprite,
                     softCircleSprite,
-                    planetSprite,
+                    bgSkySprite,
                     pixelSprite,
                     uiRoundSprite,
                     bubbleFillSprite,
@@ -180,7 +180,7 @@ namespace StarfallRush.Editor
                 {
                     Number = 1,
                     Name = "Orbit Senja",
-                    Description = "Pemanasan di orbit tenang. Kumpulkan Gold & Nova Star, bangun kombo x5, dan hindari hujan meteor.",
+                    Description = "Pemanasan di orbit tenang. Kumpulkan Gold Star (+10) & Nova Star (+30), dan hindari hujan meteor.",
                     BackgroundColor = Palette.Level1Background,
                     PlanetColor = new Color(0.76f, 0.92f, 0.98f, 0.26f),
                     PlanetPos = new Vector3(5.6f, 2.2f, 4f),
@@ -196,8 +196,8 @@ namespace StarfallRush.Editor
                     LaserFromWave = 99,
                     LaserIntervalStart = 7f,
                     LaserIntervalMin = 5f,
-                    StarInterval = 0.72f,
-                    NovaChance = 0.16f
+                    StarInterval = 0.60f,
+                    NovaChance = 0.20f
                 },
                 new LevelConfig
                 {
@@ -219,8 +219,8 @@ namespace StarfallRush.Editor
                     LaserFromWave = 99,
                     LaserIntervalStart = 6f,
                     LaserIntervalMin = 4f,
-                    StarInterval = 0.66f,
-                    NovaChance = 0.22f
+                    StarInterval = 0.48f,
+                    NovaChance = 0.25f
                 },
                 new LevelConfig
                 {
@@ -242,8 +242,8 @@ namespace StarfallRush.Editor
                     LaserFromWave = 1,
                     LaserIntervalStart = 5.4f,
                     LaserIntervalMin = 3.2f,
-                    StarInterval = 0.60f,
-                    NovaChance = 0.28f
+                    StarInterval = 0.40f,
+                    NovaChance = 0.30f
                 }
             };
         }
@@ -391,7 +391,7 @@ namespace StarfallRush.Editor
             Sprite rockSprite, Sprite chaserSprite, Sprite shieldSprite,
             Sprite magnetSprite, Sprite healSprite, Sprite lockSprite,
             Sprite laserIconSprite, Sprite dashIconSprite,
-            Sprite softCircleSprite, Sprite solidCircleSprite, Sprite planetSprite, Sprite uiRoundSprite,
+            Sprite softCircleSprite, Sprite solidCircleSprite, Sprite bgSkySprite, Sprite uiRoundSprite,
             Sprite bubbleFillSprite, Sprite bubbleRingSprite, Sprite bubblePillSprite)
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -400,14 +400,7 @@ namespace StarfallRush.Editor
             Font symbolFont = GetBuiltinFont();
 
             CreateCamera(Palette.MenuBackground, false);
-
-            GameObject bgGo = new GameObject("StarfieldBackdrop");
-            StarfieldBackdrop bg = bgGo.AddComponent<StarfieldBackdrop>();
-            SetField(bg, "dotSprite", softCircleSprite);
-            SetField(bg, "planetSprite", planetSprite);
-            SetField(bg, "planetPosition", new Vector3(5.8f, 2.3f, 4f));
-            SetField(bg, "planetScale", 1.7f);
-            SetField(bg, "planetTint", new Color(0.78f, 0.90f, 1.00f, 0.26f));
+            CreateStaticBackground(bgSkySprite, Color.white);
 
             GameObject canvasGo = CreateCanvas("MainMenuCanvas");
             MainMenuUI menuUi = canvasGo.AddComponent<MainMenuUI>();
@@ -546,24 +539,20 @@ namespace StarfallRush.Editor
                 CreateUiIcon(lockOverlay.transform, "LockIcon", lockSprite, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(78f, 78f), Palette.TextMain);
                 lockOverlay.SetActive(false);
 
-                // Bagian bawah bubble: Bintang rating, Best Score, dan Pill Button MAIN
-                Text starsTxt = CreateText(node.transform, "Stars", "☆ ☆ ☆", symbolFont, 26, FontStyle.Bold,
-                    TextAnchor.MiddleCenter, Palette.Slate, new Vector2(0.5f, 0f), new Vector2(0f, 94f), new Vector2(220f, 32f));
-
-                Text statusTxt = CreateText(node.transform, "Status", "TERBUKA", font, 12, FontStyle.Normal,
-                    TextAnchor.MiddleLeft, Palette.Sand, new Vector2(0.5f, 0f), new Vector2(-48f, 68f), new Vector2(100f, 20f));
-                Text bestTxt = CreateText(node.transform, "Best", "BEST -", font, 12, FontStyle.Normal,
-                    TextAnchor.MiddleRight, Palette.TextMuted, new Vector2(0.5f, 0f), new Vector2(48f, 68f), new Vector2(100f, 20f));
+                // Bagian bawah bubble: Status, Best Score, dan Pill Button MAIN
+                Text statusTxt = CreateText(node.transform, "Status", "TERBUKA", font, 13, FontStyle.Bold,
+                    TextAnchor.MiddleLeft, Palette.Sand, new Vector2(0.5f, 0f), new Vector2(-50f, 82f), new Vector2(104f, 22f));
+                Text bestTxt = CreateText(node.transform, "Best", "BEST -", font, 13, FontStyle.Normal,
+                    TextAnchor.MiddleRight, Palette.TextMuted, new Vector2(0.5f, 0f), new Vector2(50f, 82f), new Vector2(104f, 22f));
 
                 Button playBtn = CreateRoundedButton(node.transform, "PlayButton", "MAIN", bubblePillSprite, font, 16,
-                    Palette.SageDark, Palette.TextMain, new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(200f, 44f));
+                    Palette.SageDark, Palette.TextMain, new Vector2(0.5f, 0f), new Vector2(0f, 32f), new Vector2(200f, 44f));
 
                 cardRefs[i] = new MainMenuUI.LevelCardRefs
                 {
                     levelNumber = cfg.Number,
                     statusText = statusTxt,
                     bestScoreText = bestTxt,
-                    starsText = starsTxt,
                     bubbleButton = bubbleBtn,
                     playButton = playBtn,
                     playButtonLabel = playBtn.GetComponentInChildren<Text>(),
@@ -626,7 +615,6 @@ namespace StarfallRush.Editor
                 elem.FindPropertyRelative("levelNumber").intValue = cardRefs[i].levelNumber;
                 elem.FindPropertyRelative("statusText").objectReferenceValue = cardRefs[i].statusText;
                 elem.FindPropertyRelative("bestScoreText").objectReferenceValue = cardRefs[i].bestScoreText;
-                elem.FindPropertyRelative("starsText").objectReferenceValue = cardRefs[i].starsText;
                 elem.FindPropertyRelative("bubbleButton").objectReferenceValue = cardRefs[i].bubbleButton;
                 elem.FindPropertyRelative("playButton").objectReferenceValue = cardRefs[i].playButton;
                 elem.FindPropertyRelative("playButtonLabel").objectReferenceValue = cardRefs[i].playButtonLabel;
@@ -677,7 +665,7 @@ namespace StarfallRush.Editor
             Sprite shieldBubbleSprite,
             Sprite solidCircleSprite,
             Sprite softCircleSprite,
-            Sprite planetSprite,
+            Sprite bgSkySprite,
             Sprite pixelSprite,
             Sprite uiRoundSprite,
             Sprite bubbleFillSprite,
@@ -699,14 +687,11 @@ namespace StarfallRush.Editor
 
             CreateCamera(cfg.BackgroundColor, true);
 
-            // Backdrop
-            GameObject bgGo = new GameObject("StarfieldBackdrop");
-            StarfieldBackdrop bg = bgGo.AddComponent<StarfieldBackdrop>();
-            SetField(bg, "dotSprite", softCircleSprite);
-            SetField(bg, "planetSprite", planetSprite);
-            SetField(bg, "planetPosition", cfg.PlanetPos);
-            SetField(bg, "planetScale", 1.65f);
-            SetField(bg, "planetTint", cfg.PlanetColor);
+            // Background statis bertekstur (tanpa animasi)
+            Color bgTint = cfg.Number == 1
+                ? Color.white
+                : (cfg.Number == 2 ? new Color(0.95f, 0.96f, 1.05f, 1f) : new Color(1.04f, 0.93f, 1.04f, 1f));
+            CreateStaticBackground(bgSkySprite, bgTint);
 
             // FxLibrary
             GameObject fxGo = new GameObject("FxLibrary");
@@ -831,24 +816,18 @@ namespace StarfallRush.Editor
                 new Vector2(20f, 5f), new Vector2(256f, 10f), Palette.Dim);
             Image scoreFill = CreateFillImage(scoreTrack.transform, "ScoreFill", pixelSprite, Palette.Sage);
 
-            // Combo center-left
-            Text comboTxt = CreateText(hud.transform, "ComboText", "x1", font, 20, FontStyle.Bold,
-                TextAnchor.MiddleCenter, Palette.Sand, new Vector2(0.5f, 0.5f), new Vector2(-150f, 8f), new Vector2(96f, 26f));
-            GameObject comboTrack = CreatePanel(hud.transform, "ComboTrack", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(-198f, -18f), new Vector2(-102f, -12f), Palette.Dim);
-            Image comboFill = CreateFillImage(comboTrack.transform, "ComboFill", pixelSprite, Palette.Sand);
-
+            // Center HUD: Wave, Time, and Dash
             Text waveTxt = CreateText(hud.transform, "WaveText", "WAVE 1", font, 16, FontStyle.Bold,
-                TextAnchor.MiddleCenter, Palette.TextMain, new Vector2(0.5f, 0.5f), new Vector2(-16f, 0f), new Vector2(110f, 30f));
+                TextAnchor.MiddleCenter, Palette.TextMain, new Vector2(0.5f, 0.5f), new Vector2(-100f, 0f), new Vector2(110f, 30f));
 
             Text timeTxt = CreateText(hud.transform, "TimeText", "01:15", font, 22, FontStyle.Bold,
-                TextAnchor.MiddleCenter, Palette.TextMain, new Vector2(0.5f, 0.5f), new Vector2(104f, 0f), new Vector2(96f, 32f));
+                TextAnchor.MiddleCenter, Palette.TextMain, new Vector2(0.5f, 0.5f), new Vector2(16f, 0f), new Vector2(96f, 32f));
 
             // Dash bar right of timer
             CreateText(hud.transform, "DashLabel", "DASH", font, 12, FontStyle.Bold,
-                TextAnchor.MiddleCenter, Palette.TextMuted, new Vector2(0.5f, 0.5f), new Vector2(204f, 10f), new Vector2(72f, 20f));
+                TextAnchor.MiddleCenter, Palette.TextMuted, new Vector2(0.5f, 0.5f), new Vector2(122f, 10f), new Vector2(72f, 20f));
             GameObject dashTrack = CreatePanel(hud.transform, "DashTrack", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(168f, -14f), new Vector2(240f, -8f), Palette.Dim);
+                new Vector2(86f, -14f), new Vector2(158f, -8f), Palette.Dim);
             Image dashFill = CreateFillImage(dashTrack.transform, "DashFill", pixelSprite, Palette.Ochre);
             dashFill.fillAmount = 1f;
 
@@ -880,37 +859,33 @@ namespace StarfallRush.Editor
                 TextAnchor.MiddleCenter, Palette.Sand, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(280f, 96f));
             countdownTxt.gameObject.SetActive(false);
 
-            // Intro Panel (Visual bubble icons, ringkas)
+            // Intro Panel (Visual bubble icons, ringkas tanpa teks petunjuk bawah)
             GameObject introPanel = CreateFullOverlay(canvasGo.transform, "IntroPanel", Palette.Overlay);
             GameObject introCard = CreateRoundedPanel(introPanel.transform, "Card", uiRoundSprite,
-                Palette.Panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520f, 340f));
+                Palette.Panel, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(500f, 300f));
             Text introTitle = CreateText(introCard.transform, "Title", "LEVEL " + cfg.Number, titleFont, 32, FontStyle.Normal,
-                TextAnchor.MiddleCenter, Palette.Sand, new Vector2(0.5f, 1f), new Vector2(0f, -44f), new Vector2(480f, 44f));
+                TextAnchor.MiddleCenter, Palette.Sand, new Vector2(0.5f, 1f), new Vector2(0f, -42f), new Vector2(460f, 44f));
 
             GameObject b1 = CreateBubbleDisc(introCard.transform, "BubbleShip", bubbleFillSprite, bubbleRingSprite,
-                Palette.PanelSoft, Palette.Sage, new Vector2(0.5f, 0.5f), new Vector2(-114f, 38f), new Vector2(92f, 92f));
-            CreateUiIcon(b1.transform, "ShipIcon", rocketSprite, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(56f, 56f), Color.white);
+                Palette.PanelSoft, Palette.Sage, new Vector2(0.5f, 0.5f), new Vector2(-110f, 26f), new Vector2(88f, 88f));
+            CreateUiIcon(b1.transform, "ShipIcon", rocketSprite, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(54f, 54f), Color.white);
 
             GameObject b2 = CreateBubbleDisc(introCard.transform, "BubbleStar", bubbleFillSprite, bubbleRingSprite,
-                Palette.PanelSoft, Palette.Sand, new Vector2(0.5f, 0.5f), new Vector2(0f, 38f), new Vector2(92f, 92f));
-            CreateUiIcon(b2.transform, "StarIcon", goldStarSprite, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(54f, 54f), Color.white);
+                Palette.PanelSoft, Palette.Sand, new Vector2(0.5f, 0.5f), new Vector2(0f, 26f), new Vector2(88f, 88f));
+            CreateUiIcon(b2.transform, "StarIcon", goldStarSprite, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(52f, 52f), Color.white);
 
             GameObject b3 = CreateBubbleDisc(introCard.transform, "BubbleThreat", bubbleFillSprite, bubbleRingSprite,
-                Palette.PanelSoft, Palette.Terracotta, new Vector2(0.5f, 0.5f), new Vector2(114f, 38f), new Vector2(92f, 92f));
+                Palette.PanelSoft, Palette.Terracotta, new Vector2(0.5f, 0.5f), new Vector2(110f, 26f), new Vector2(88f, 88f));
             Sprite threatSprite = cfg.Number == 1 ? rockSprite : (cfg.Number == 2 ? chaserSprite : laserIconSprite);
-            CreateUiIcon(b3.transform, "ThreatIcon", threatSprite, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(58f, 58f), Color.white);
+            CreateUiIcon(b3.transform, "ThreatIcon", threatSprite, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(56f, 56f), Color.white);
 
             Text introTarget = CreateText(introCard.transform, "Target", "", symbolFont, 16, FontStyle.Bold,
-                TextAnchor.MiddleCenter, Palette.Sage, new Vector2(0.5f, 0.5f), new Vector2(0f, -38f), new Vector2(480f, 28f));
-            Text introBest = CreateText(introCard.transform, "Best", "", font, 14, FontStyle.Normal,
-                TextAnchor.MiddleCenter, Palette.TextMuted, new Vector2(0.5f, 0.5f), new Vector2(0f, -66f), new Vector2(400f, 24f));
-            CreateText(introCard.transform, "ControlsHint", "WASD / Mouse   •   Shift: Dash   •   P: Jeda", font, 13,
-                FontStyle.Normal, TextAnchor.MiddleCenter, Palette.TextMuted, new Vector2(0.5f, 0f), new Vector2(0f, 98f), new Vector2(480f, 22f));
+                TextAnchor.MiddleCenter, Palette.Sage, new Vector2(0.5f, 0.5f), new Vector2(0f, -44f), new Vector2(460f, 28f));
 
             Button introStartBtn = CreateRoundedButton(introCard.transform, "StartBtn", "MULAI", bubblePillSprite, font, 16,
-                Palette.SageDark, Palette.TextMain, new Vector2(0.5f, 0f), new Vector2(-88f, 44f), new Vector2(180f, 46f));
+                Palette.SageDark, Palette.TextMain, new Vector2(0.5f, 0f), new Vector2(-94f, 42f), new Vector2(168f, 44f));
             Button introMenuBtn = CreateRoundedButton(introCard.transform, "MenuBtn", "MENU", bubblePillSprite, font, 15,
-                Palette.Slate, Palette.TextMain, new Vector2(0.5f, 0f), new Vector2(102f, 44f), new Vector2(140f, 46f));
+                Palette.Slate, Palette.TextMain, new Vector2(0.5f, 0f), new Vector2(94f, 42f), new Vector2(148f, 44f));
 
             // Pause Panel
             GameObject pausePanel = CreateFullOverlay(canvasGo.transform, "PausePanel", Palette.Overlay);
@@ -944,15 +919,13 @@ namespace StarfallRush.Editor
             Text resTitle = CreateText(resCard.transform, "ResultTitle", "LEVEL SELESAI!", titleFont, 34, FontStyle.Normal,
                 TextAnchor.MiddleCenter, Palette.Sage, new Vector2(0.5f, 1f), new Vector2(0f, -44f), new Vector2(480f, 44f));
             Text resSub = CreateText(resCard.transform, "ResultSub", "", font, 15, FontStyle.Normal,
-                TextAnchor.MiddleCenter, Palette.TextMuted, new Vector2(0.5f, 1f), new Vector2(0f, -80f), new Vector2(480f, 32f));
-            Text resStars = CreateText(resCard.transform, "ResultStars", "★ ★ ★", symbolFont, 34, FontStyle.Bold,
-                TextAnchor.MiddleCenter, Palette.Sand, new Vector2(0.5f, 1f), new Vector2(0f, -120f), new Vector2(360f, 42f));
+                TextAnchor.MiddleCenter, Palette.TextMuted, new Vector2(0.5f, 1f), new Vector2(0f, -84f), new Vector2(480f, 40f));
             GameObject newBestGo = CreateRoundedPanel(resCard.transform, "NewBestBadge", bubblePillSprite,
-                Palette.Dim, new Vector2(0.5f, 1f), new Vector2(0f, -158f), new Vector2(180f, 26f));
-            CreateText(newBestGo.transform, "Text", "★ REKOR BARU! ★", symbolFont, 13, FontStyle.Bold,
+                Palette.Dim, new Vector2(0.5f, 1f), new Vector2(0f, -130f), new Vector2(180f, 26f));
+            CreateText(newBestGo.transform, "Text", "REKOR BARU!", font, 13, FontStyle.Bold,
                 TextAnchor.MiddleCenter, Palette.Sand, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(170f, 24f));
             Text resStats = CreateText(resCard.transform, "ResultStats", "", font, 15, FontStyle.Normal,
-                TextAnchor.MiddleCenter, Palette.TextMain, new Vector2(0.5f, 0.5f), new Vector2(0f, -44f), new Vector2(480f, 96f));
+                TextAnchor.MiddleCenter, Palette.TextMain, new Vector2(0.5f, 0.5f), new Vector2(0f, -24f), new Vector2(480f, 96f));
 
             Button nextBtn = CreateRoundedButton(resCard.transform, "NextLevelBtn", "Level Berikutnya", bubblePillSprite, font, 15,
                 Palette.SageDark, Palette.TextMain, new Vector2(0.5f, 0f), new Vector2(-148f, 44f), new Vector2(168f, 44f));
@@ -967,8 +940,6 @@ namespace StarfallRush.Editor
             SetField(ui, "levelBadgeText", levelBadge);
             SetField(ui, "scoreText", scoreTxt);
             SetField(ui, "scoreProgressFill", scoreFill);
-            SetField(ui, "comboText", comboTxt);
-            SetField(ui, "comboFillBar", comboFill);
             SetField(ui, "waveText", waveTxt);
             SetField(ui, "timeText", timeTxt);
             SetField(ui, "livesText", livesTxt);
@@ -986,7 +957,6 @@ namespace StarfallRush.Editor
             SetField(ui, "introPanel", introPanel);
             SetField(ui, "introTitleText", introTitle);
             SetField(ui, "introTargetText", introTarget);
-            SetField(ui, "introBestText", introBest);
             SetField(ui, "introStartButton", introStartBtn);
             SetField(ui, "introMenuButton", introMenuBtn);
 
@@ -1004,7 +974,6 @@ namespace StarfallRush.Editor
             SetField(ui, "resultPanel", resultPanel);
             SetField(ui, "resultTitleText", resTitle);
             SetField(ui, "resultSubtitleText", resSub);
-            SetField(ui, "resultStarsText", resStars);
             SetField(ui, "newBestBadge", newBestGo);
             SetField(ui, "resultStatsText", resStats);
             SetField(ui, "nextLevelButton", nextBtn);
@@ -1028,6 +997,18 @@ namespace StarfallRush.Editor
             cam.clearFlags = CameraClearFlags.SolidColor;
             camGo.AddComponent<AudioListener>();
             if (addShake) camGo.AddComponent<CameraShake>();
+        }
+
+        private static void CreateStaticBackground(Sprite bgSprite, Color tint)
+        {
+            if (bgSprite == null) return;
+            GameObject bgGo = new GameObject("Background");
+            bgGo.transform.position = new Vector3(0f, 0f, 5f);
+            bgGo.transform.localScale = Vector3.one;
+            SpriteRenderer sr = bgGo.AddComponent<SpriteRenderer>();
+            sr.sprite = bgSprite;
+            sr.sortingOrder = -20;
+            sr.color = tint;
         }
 
         private static GameObject CreateCanvas(string name)

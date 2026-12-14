@@ -67,7 +67,7 @@ namespace StarfallRush
             {
                 bool healed = LevelManager.Instance != null && LevelManager.Instance.HealOneLife(transform.position);
                 fxColor = Palette.Terracotta;
-                popupMsg = healed ? "+1 NYAWA!" : "BONUS!";
+                popupMsg = healed ? "+1 NYAWA!" : "NYAWA PENUH!";
                 AudioManager.Instance.PlayHeal();
             }
 

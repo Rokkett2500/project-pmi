@@ -3,7 +3,7 @@ using UnityEngine;
 namespace StarfallRush
 {
     /// <summary>
-    /// Penyimpanan data permanen (PlayerPrefs): level yang terbuka, high score & rating per level,
+    /// Penyimpanan data permanen (PlayerPrefs): level yang terbuka & selesai, high score per level,
     /// serta pengaturan audio.
     /// </summary>
     public static class GameSettings
@@ -12,7 +12,7 @@ namespace StarfallRush
 
         private const string UnlockedKey = "SR_UnlockedLevel";
         private const string BestKeyPrefix = "SR_Best_L";
-        private const string RatingKeyPrefix = "SR_Rating_L";
+        private const string CompletedKeyPrefix = "SR_Done_L";
         private const string SfxKey = "SR_SfxOn";
         private const string MusicKey = "SR_MusicOn";
         private const string SfxVolKey = "SR_SfxVol";
@@ -52,15 +52,14 @@ namespace StarfallRush
             return true;
         }
 
-        public static int GetRating(int level)
+        public static bool IsLevelCompleted(int level)
         {
-            return PlayerPrefs.GetInt(RatingKeyPrefix + level, 0);
+            return PlayerPrefs.GetInt(CompletedKeyPrefix + level, 0) == 1;
         }
 
-        public static void SetRating(int level, int rating)
+        public static void MarkLevelCompleted(int level)
         {
-            if (rating <= GetRating(level)) return;
-            PlayerPrefs.SetInt(RatingKeyPrefix + level, Mathf.Clamp(rating, 0, 3));
+            PlayerPrefs.SetInt(CompletedKeyPrefix + level, 1);
             PlayerPrefs.Save();
         }
 
@@ -94,7 +93,8 @@ namespace StarfallRush
             for (int i = 1; i <= LevelCount; i++)
             {
                 PlayerPrefs.DeleteKey(BestKeyPrefix + i);
-                PlayerPrefs.DeleteKey(RatingKeyPrefix + i);
+                PlayerPrefs.DeleteKey(CompletedKeyPrefix + i);
+                PlayerPrefs.DeleteKey("SR_Rating_L" + i);
             }
             PlayerPrefs.Save();
         }
