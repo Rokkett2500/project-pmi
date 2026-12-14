@@ -310,6 +310,11 @@ public class GameManager : MonoBehaviour {
       return;
     }
 
+    // Di lingkungan tanpa keyboard (mis. batchmode/headless), Keyboard.current bisa null.
+    if (Keyboard.current == null) {
+      return;
+    }
+
     // Jika game sedang pause atau karakter mati, hentikan input WASD
     if (isPaused || gameState == GameState.Dead || gameState == GameState.Paused) {
       return;
