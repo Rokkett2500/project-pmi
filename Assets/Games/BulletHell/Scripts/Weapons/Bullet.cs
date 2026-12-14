@@ -1,0 +1,13 @@
+using UnityEngine;
+
+namespace BulletHell.Weapons
+{
+    public class Bullet : MonoBehaviour
+    {
+        [SerializeField] private float speed = 25f;
+        [SerializeField] private float lifeTime = 3f;
+
+        private void Start() => Destroy(gameObject, lifeTime);
+        private void Update() => transform.Translate(Vector2.right * speed * Time.deltaTime);
+    }
+}
