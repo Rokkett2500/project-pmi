@@ -19588,7 +19588,7 @@ MonoBehaviour:
   exitButton: {fileID: 1923276651}
   currentScoreText: {fileID: 1507368908}
   scoreManager: {fileID: 1510970029}
-  mainMenuSceneName: NeonOverdrive
+  mainMenuSceneName: MainMenu
 --- !u!4 &2019040795 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2512068924723765433, guid: 3541f1aabefaf17439cea53be85c84d2,

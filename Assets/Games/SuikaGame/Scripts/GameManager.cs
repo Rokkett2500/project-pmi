@@ -116,7 +116,7 @@ namespace SuikaGame
         public void BackToMainMenu()
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene("LevelLow");
+            SceneManager.LoadScene("MainMenu");
         }
 
         public void QuitGame()

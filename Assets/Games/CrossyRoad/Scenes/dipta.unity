@@ -1071,7 +1071,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 317000004}
         m_TargetAssemblyTypeName: GameOverMenu, Assembly-CSharp
-        m_MethodName: Exit
+        m_MethodName: BackToMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3607,7 +3607,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 881812161}
         m_TargetAssemblyTypeName: GameUI, Assembly-CSharp
-        m_MethodName: Exit
+        m_MethodName: BackToMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
