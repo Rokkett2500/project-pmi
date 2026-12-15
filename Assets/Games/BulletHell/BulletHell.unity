@@ -2632,6 +2632,8 @@ MonoBehaviour:
   restartButton: {fileID: 114198299}
   menuButton: {fileID: 1167584485}
   resumeButton: {fileID: 68473631}
+  pauseRestartButton: {fileID: 327187713}
+  pauseMenuButton: {fileID: 570304354}
 --- !u!114 &1269540877
 MonoBehaviour:
   m_ObjectHideFlags: 0
