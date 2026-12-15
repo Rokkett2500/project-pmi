@@ -116,6 +116,17 @@ game asset packs were deliberately left out.
 - Synced Unity 2022.3-generated settings (URP assets, Burst AOT settings,
   EditorSettings serialization).
 
+## Post-report fixes
+
+- **SuikaGame LevelLow:** the exit button still invoked `GameManager.QuitGame`,
+  which stops Play mode in the editor and quits the player. It now invokes
+  `BackToMainMenu`, which loads the shared `MainMenu`.
+- **BulletHell pause menu:** the PausePanel has its own `RestartButton` and
+  `MenuButton`, separate from the GameOverPanel copies already wired by
+  `MenuManager`. `MenuManager` now exposes `pauseRestartButton` and
+  `pauseMenuButton`, wires them to `GameManager.RestartGame` and
+  `GameManager.BackToMenu`, and both references are assigned in the scene.
+
 ## Validation performed
 
 1. **Baseline compile** of `integration/all-games`: Unity batchmode exited

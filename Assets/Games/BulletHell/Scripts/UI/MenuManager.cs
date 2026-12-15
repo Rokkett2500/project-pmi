@@ -15,15 +15,19 @@ namespace BulletHell.UI
         [SerializeField] private Button restartButton;
         [SerializeField] private Button menuButton;
         [SerializeField] private Button resumeButton; // NEW
+        [SerializeField] private Button pauseRestartButton;
+        [SerializeField] private Button pauseMenuButton;
 
         private bool isPaused = false;
 
         private void Start()
         {
-            startButton.onClick.AddListener(() => GameManager.Instance.StartGame());
-            restartButton.onClick.AddListener(() => GameManager.Instance.RestartGame());
-            menuButton.onClick.AddListener(() => GameManager.Instance.BackToMenu());
-            resumeButton.onClick.AddListener(ResumeGame); // NEW
+            if (startButton != null) startButton.onClick.AddListener(() => GameManager.Instance.StartGame());
+            if (restartButton != null) restartButton.onClick.AddListener(() => GameManager.Instance.RestartGame());
+            if (menuButton != null) menuButton.onClick.AddListener(() => GameManager.Instance.BackToMenu());
+            if (resumeButton != null) resumeButton.onClick.AddListener(ResumeGame); // NEW
+            if (pauseRestartButton != null) pauseRestartButton.onClick.AddListener(() => GameManager.Instance.RestartGame());
+            if (pauseMenuButton != null) pauseMenuButton.onClick.AddListener(() => GameManager.Instance.BackToMenu());
         }
 
         private void Update()
