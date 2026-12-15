@@ -6,6 +6,36 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/MainMenu/Scenes/MainMenu.unity
+    guid: 2940167c445cda546963e3fd26c80978
+  - enabled: 1
+    path: Assets/Games/CrossyRoad/Scenes/dipta.unity
+    guid: 2dffc0af88e43964db5e105cc19ecb66
+  - enabled: 1
+    path: Assets/Games/NeonOverdrive/Assets/Scenes/NeonOverdrive.unity
+    guid: be66e21a84c264949a4cff2281e6939a
+  - enabled: 1
+    path: Assets/Games/NeonOverdrive/Assets/Scenes/Gameplay.unity
+    guid: b07feb3024c8b4b49ba570dd90871c1e
+  - enabled: 1
+    path: Assets/Games/StarfallRush/StarfallRush.unity
+    guid: ffab7add370645b428b7be4f2068f026
+  - enabled: 1
+    path: Assets/Games/StarfallRush/Scenes/StarfallRush_Level1.unity
+    guid: 026321dbd2d650c4aaf08443466c4b17
+  - enabled: 1
+    path: Assets/Games/StarfallRush/Scenes/StarfallRush_Level2.unity
+    guid: 55c9964f57abf5f48bb26081c97871b5
+  - enabled: 1
+    path: Assets/Games/StarfallRush/Scenes/StarfallRush_Level3.unity
+    guid: 6e69be60027b4e64cbc3de9a431b9111
+  - enabled: 1
+    path: Assets/Games/SuikaGame/Scenes/LevelLow.unity
+    guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Games/SuikaGame/Scenes/LevelHard.unity
+    guid: 99d155133bfae49e5b6b239879a99aff
+  - enabled: 1
+    path: Assets/Games/BulletHell/BulletHell.unity
+    guid: 557c844f7a20a044cb0121b3aa41762c
   m_configObjects: {}
