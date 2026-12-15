@@ -17,6 +17,8 @@ namespace BulletHell.Enemies
         private int enemiesRemainingInWave = 0;
         private bool isSpawning = false;
 
+        // Called by GameManager.StartGame.
+        // It ignores repeated calls, then resets to wave 1 and starts the first wave.
         public void StartSpawning()
         {
             if (isSpawning) return;
@@ -25,6 +27,8 @@ namespace BulletHell.Enemies
             StartNextWave();
         }
 
+        // Called by GameManager.GameOver.
+        // It stops spawning, cancels the wait coroutine, and unsubscribes from the death event.
         public void StopSpawning()
         {
             isSpawning = false;
@@ -33,6 +37,8 @@ namespace BulletHell.Enemies
             GameManager.Instance.OnEnemyDied -= OnEnemyDied; 
         }
 
+        // Spawns one wave: the wave number decides how many enemies appear.
+        // After spawning, it increments the wave number and listens for their deaths.
         private void StartNextWave()
         {
             if (!isSpawning) return;
@@ -53,6 +59,8 @@ namespace BulletHell.Enemies
             GameManager.Instance.OnEnemyDied += OnEnemyDied;
         }
 
+        // Event callback from GameManager when one enemy dies.
+        // When the wave is empty, it stops listening and starts the delay before the next wave.
         private void OnEnemyDied()
         {
             enemiesRemainingInWave--;
@@ -65,12 +73,15 @@ namespace BulletHell.Enemies
             }
         }
 
+        // Coroutine: waits timeBetweenWaves seconds, then starts the next wave.
         private IEnumerator WaitForNextWave()
         {
             yield return new WaitForSeconds(timeBetweenWaves);
             StartNextWave();
         }
 
+        // Picks a random enemy prefab and a random spawn point,
+        // then creates the enemy with Instantiate.
         private void SpawnEnemy()
         {
             if (enemyPrefabs.Length == 0 || spawnPoints.Length == 0) return;

@@ -22,6 +22,9 @@ namespace BulletHell.Player
         private Rigidbody2D rb;
         private float nextFireTime;
 
+        // Unity calls Awake once before Start.
+        // It caches the Rigidbody2D and AudioSource, turns off gravity and rotation,
+        // and subscribes to the Health events before Health.Start sends its first values.
         private void Awake() 
         { 
             rb = GetComponent<Rigidbody2D>(); 
@@ -38,8 +41,8 @@ namespace BulletHell.Player
             audioSource = GetComponent<AudioSource>();
         }
 
-        // You can delete the Start() method entirely now, or just leave it empty.
-
+        // Unity calls Start once. It is intentionally empty because the event
+        // subscriptions were moved to Awake (the old code is kept below as a reference).
         private void Start()
         {
             // var health = GetComponent<Health>();
@@ -50,6 +53,9 @@ namespace BulletHell.Player
             // }
         }
 
+        // Unity calls Update every frame.
+        // Flow: stop if the game is inactive -> read WASD/arrow axes -> move the Rigidbody2D ->
+        // aim at the mouse -> shoot while the mouse button is held and the cooldown is over.
         private void Update()
         {
             if (!GameManager.Instance.IsGameActive) return;
@@ -76,6 +82,7 @@ namespace BulletHell.Player
             }
         }
 
+        // Creates a bullet at the fire point and plays the shoot sound once.
         private void Shoot()
         {
             Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
@@ -87,11 +94,15 @@ namespace BulletHell.Player
             }
         }
 
+        // Listener for Health.onHealthChanged.
+        // It forwards the current and maximum health to the HUD health bar.
         private void OnHealthChanged(int current, int max)
         {
             if (HUD.Instance != null) HUD.Instance.UpdateHealth(current, max);
         }
 
+        // Listener for Health.onDeath.
+        // It tells the GameManager the run is over and hides the player object.
         private void OnDeath()
         {
             GameManager.Instance.GameOver();

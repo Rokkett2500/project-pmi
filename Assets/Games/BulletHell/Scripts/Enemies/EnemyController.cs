@@ -22,6 +22,9 @@ namespace BulletHell.Enemies
         private float currentAngleOffset;
         private int currentPatternIndex = 0;
 
+        // Unity calls Start once when the enemy appears.
+        // It finds the player by tag, delays the first shot a little,
+        // and subscribes OnDeath to this object's Health death event.
         private void Start()
         {
             player = GameObject.FindGameObjectWithTag("Player").transform;
@@ -31,6 +34,9 @@ namespace BulletHell.Enemies
             if (health != null) health.onDeath.AddListener(OnDeath);
         }
 
+        // Unity calls Update every frame.
+        // Flow: stop if there is no player or the game is inactive -> move toward the player
+        // until close enough -> rotate to face the player -> fire when the timer is ready.
         private void Update()
         {
             if (player == null || !GameManager.Instance.IsGameActive) return;
@@ -59,6 +65,8 @@ namespace BulletHell.Enemies
             }
         }
 
+        // Picks one of three attack patterns, asks BulletPattern for directions,
+        // spawns a bullet for each direction, then advances to the next pattern.
         private void FirePattern()
         {
             if (enemyBulletPrefab == null) return;
@@ -85,6 +93,8 @@ namespace BulletHell.Enemies
             currentPatternIndex = (currentPatternIndex + 1) % 3;
         }
 
+        // Turns a direction into a Z rotation and Instantiates the enemy bullet prefab
+        // at the enemy's position with that rotation.
         private void SpawnBullet(Vector2 direction)
         {
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -92,6 +102,9 @@ namespace BulletHell.Enemies
             Instantiate(enemyBulletPrefab, transform.position, rot);
         }
 
+        // Called by Health.onDeath when this enemy's health reaches zero.
+        // Flow: add score -> notify the spawner -> play the death sound at this position ->
+        // destroy this GameObject.
         private void OnDeath()
         {
             GameManager.Instance.AddScore(10);

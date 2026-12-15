@@ -20,6 +20,10 @@ namespace BulletHell.UI
 
         private bool isPaused = false;
 
+        // Unity calls Start once.
+        // It connects every UI Button to the matching GameManager action
+        // (start, restart, main menu) or to ResumeGame for the pause button.
+        // Each check skips a button that was not assigned in the Inspector.
         private void Start()
         {
             if (startButton != null) startButton.onClick.AddListener(() => GameManager.Instance.StartGame());
@@ -30,6 +34,8 @@ namespace BulletHell.UI
             if (pauseMenuButton != null) pauseMenuButton.onClick.AddListener(() => GameManager.Instance.BackToMenu());
         }
 
+        // Unity calls Update every frame.
+        // Pressing Escape toggles between pause and resume, but only pauses while the game is active.
         private void Update()
         {
             // Check for Escape key to toggle pause
@@ -42,6 +48,8 @@ namespace BulletHell.UI
             }
         }
 
+        // Freezes the game by setting Time.timeScale to 0,
+        // marks the game inactive so enemies and the player stop, and shows the pause panel.
         public void PauseGame()
         {
             isPaused = true;
@@ -50,6 +58,7 @@ namespace BulletHell.UI
             SetPanels(false, false, true, false); 
         }
 
+        // Unfreezes time, marks the game active again, and shows the HUD.
         public void ResumeGame()
         {
             isPaused = false;
@@ -58,11 +67,12 @@ namespace BulletHell.UI
             SetPanels(false, false, false, true);
         }
 
+        // Small wrappers used by GameManager to switch which panel is visible.
         public void ShowStartPanel() { SetPanels(true, false, false, false); }
         public void ShowGameOverPanel() { SetPanels(false, true, false, false); }
         public void HideAllPanels() { SetPanels(false, false, false, true); }
 
-        // Updated to handle 4 panels
+        // Helper that turns each of the four panel GameObjects on or off at once.
         private void SetPanels(bool start, bool over, bool pause, bool hud)
         {
             startPanel.SetActive(start);
